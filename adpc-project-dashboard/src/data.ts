@@ -1,6 +1,7 @@
 import type { Project, ReportingTemplate } from "./types";
 
 const proposalSource = "adpc_demo_ten_donor_project_proposals.docx.pdf";
+const humanitarianPortfolioSource = "Humanitarian_Project_Proposal_Portfolio.docx";
 const templateSource = "Humanitarian_Donor_Reporting_Templates.docx.pdf";
 
 const standardReports = (projectId: string) => [
@@ -33,6 +34,41 @@ const proposalDoc = (projectId: string, summary: string) => [
     type: "Grant agreement / proposal concept",
     name: proposalSource,
     uploadedAt: "2026-06-01",
+    status: "Extracted" as const,
+    summary
+  }
+];
+
+const humanitarianReports = (projectId: string) => [
+  {
+    id: `${projectId}-monthly-1`,
+    type: "Monthly Situation Report",
+    dueDate: "2026-08-31",
+    status: "Due soon" as const,
+    templateId: "tpl-monthly-sitrep"
+  },
+  {
+    id: `${projectId}-quarterly-1`,
+    type: "Quarterly Donor Progress Report",
+    dueDate: "2026-09-30",
+    status: "Upcoming" as const,
+    templateId: "tpl-quarterly-progress"
+  },
+  {
+    id: `${projectId}-closeout-1`,
+    type: "Final Project Closeout Report",
+    dueDate: "2027-06-30",
+    status: "Upcoming" as const,
+    templateId: "tpl-final-closeout"
+  }
+];
+
+const humanitarianProposalDoc = (projectId: string, summary: string) => [
+  {
+    id: `${projectId}-humanitarian-proposal-doc`,
+    type: "Humanitarian project proposal",
+    name: humanitarianPortfolioSource,
+    uploadedAt: "2026-06-11",
     status: "Extracted" as const,
     summary
   }
@@ -458,6 +494,436 @@ export const projects: Project[] = [
     sourceDocument: proposalSource,
     documents: proposalDoc("resilient-smes-supply-chains", "Extracted SME resilience concept, country coverage, budget, duration, beneficiaries, components, and participation risks."),
     reports: standardReports("resilient-smes-supply-chains")
+  },
+  {
+    id: "clean-water-recovery",
+    code: "ADPC-P011",
+    title: "Clean Water for Recovery",
+    concept: "Address urgent WASH recovery needs in Northern Mozambique through service delivery, community engagement, capacity strengthening, and monitoring.",
+    sector: "WASH",
+    manager: "Grace Ndlovu",
+    managerSource: "Demo placeholder",
+    donorFit: "ECHO humanitarian assistance",
+    funder: "ECHO",
+    status: "Implementation",
+    countries: ["Mozambique"],
+    durationMonths: 12,
+    startDate: "2026-07-01",
+    endDate: "2027-06-30",
+    budget: 1250000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure supplies and deliver clean water recovery services",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Context and access constraints",
+        rating: "Medium",
+        mitigation: "Use quarterly implementation updates to revise field plans, logistics routes, and stakeholder coordination."
+      },
+      {
+        label: "Monitoring evidence gaps",
+        rating: "Medium",
+        mitigation: "Maintain monthly monitoring, beneficiary feedback mechanisms, and a final evaluation."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("clean-water-recovery", "Extracted location, sector, donor, budget, duration, executive summary, deliverables, beneficiary range, and budget split."),
+    reports: humanitarianReports("clean-water-recovery")
+  },
+  {
+    id: "health-access-on-wheels",
+    code: "ADPC-P012",
+    title: "Health Access on Wheels",
+    concept: "Expand mobile health access in South Sudan through direct service delivery, community engagement, capacity strengthening, and monitoring.",
+    sector: "Health",
+    manager: "Bol Deng",
+    managerSource: "Demo placeholder",
+    donorFit: "USAID/BHA humanitarian health response",
+    funder: "USAID/BHA",
+    status: "Pipeline",
+    countries: ["South Sudan"],
+    durationMonths: 12,
+    startDate: "2026-08-01",
+    endDate: "2027-07-31",
+    budget: 2800000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure supplies and operate mobile health delivery activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Service continuity constraints",
+        rating: "Medium",
+        mitigation: "Update implementation plans quarterly and track service coverage through monthly situation reports."
+      },
+      {
+        label: "Community accountability gaps",
+        rating: "Medium",
+        mitigation: "Use beneficiary feedback mechanisms and quarterly reviews to adjust outreach."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("health-access-on-wheels", "Extracted South Sudan health proposal fields including donor, budget, duration, deliverables, beneficiary range, and MEL approach."),
+    reports: humanitarianReports("health-access-on-wheels")
+  },
+  {
+    id: "safe-roof-initiative",
+    code: "ADPC-P013",
+    title: "Safe Roof Initiative",
+    concept: "Support shelter recovery in Madagascar for vulnerable populations affected by crisis conditions.",
+    sector: "Shelter",
+    manager: "Miora Rakoto",
+    managerSource: "Demo placeholder",
+    donorFit: "IFRC Emergency Appeal shelter response",
+    funder: "IFRC Emergency Appeal",
+    status: "Concept",
+    countries: ["Madagascar"],
+    durationMonths: 12,
+    startDate: "2026-09-01",
+    endDate: "2027-08-31",
+    budget: 950000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure supplies and implement shelter recovery activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Supply and field operation delays",
+        rating: "Medium",
+        mitigation: "Track procurement and implementation progress through monthly and quarterly reporting."
+      },
+      {
+        label: "Recovery outcomes not sustained",
+        rating: "Medium",
+        mitigation: "Use community engagement and final evaluation findings to strengthen handover planning."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("safe-roof-initiative", "Extracted Madagascar shelter proposal fields including IFRC donor source, budget, duration, deliverables, and budget summary."),
+    reports: humanitarianReports("safe-roof-initiative")
+  },
+  {
+    id: "dignity-through-cash",
+    code: "ADPC-P014",
+    title: "Dignity Through Cash",
+    concept: "Provide cash assistance in Somalia while strengthening community systems, accountability, and monitoring.",
+    sector: "Cash Assistance",
+    manager: "Hassan Noor",
+    managerSource: "Demo placeholder",
+    donorFit: "FCDO cash assistance response",
+    funder: "FCDO",
+    status: "Implementation",
+    countries: ["Somalia"],
+    durationMonths: 12,
+    startDate: "2026-10-01",
+    endDate: "2027-09-30",
+    budget: 4200000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure operational support and implement cash assistance activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Targeting and accountability challenges",
+        rating: "Medium",
+        mitigation: "Use beneficiary feedback mechanisms and quarterly reviews to validate targeting and adapt delivery."
+      },
+      {
+        label: "Operational disruption",
+        rating: "Medium",
+        mitigation: "Keep implementation plans updated quarterly and maintain documented field monitoring."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("dignity-through-cash", "Extracted Somalia cash assistance fields including FCDO donor, budget, duration, deliverables, and beneficiary range."),
+    reports: humanitarianReports("dignity-through-cash")
+  },
+  {
+    id: "stop-cholera-now",
+    code: "ADPC-P015",
+    title: "Stop Cholera Now",
+    concept: "Respond to urgent health and WASH needs in DRC through service delivery, community engagement, and monitoring.",
+    sector: "Health & WASH",
+    manager: "Aline Mbala",
+    managerSource: "Demo placeholder",
+    donorFit: "UNICEF health and WASH emergency response",
+    funder: "UNICEF",
+    status: "Inception",
+    countries: ["DRC"],
+    durationMonths: 12,
+    startDate: "2026-11-01",
+    endDate: "2027-10-31",
+    budget: 1800000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure supplies and deliver health and WASH response activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Health and WASH coordination gaps",
+        rating: "Medium",
+        mitigation: "Use quarterly reviews and monthly situation reports to coordinate service restoration and improvement."
+      },
+      {
+        label: "Evidence gaps for restored services",
+        rating: "Medium",
+        mitigation: "Track indicators for services restored, volunteers trained, and monitoring reports produced."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("stop-cholera-now", "Extracted DRC Health & WASH proposal fields including UNICEF donor, budget, duration, beneficiaries, deliverables, and budget split."),
+    reports: humanitarianReports("stop-cholera-now")
+  },
+  {
+    id: "learning-without-interruption",
+    code: "ADPC-P016",
+    title: "Learning Without Interruption",
+    concept: "Support education continuity in Syria through direct service delivery, community systems, and structured monitoring.",
+    sector: "Education",
+    manager: "Leila Haddad",
+    managerSource: "Demo placeholder",
+    donorFit: "Education Cannot Wait emergency education response",
+    funder: "Education Cannot Wait",
+    status: "Pipeline",
+    countries: ["Syria"],
+    durationMonths: 12,
+    startDate: "2026-12-01",
+    endDate: "2027-11-30",
+    budget: 3100000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure supplies and implement education continuity activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Interrupted access to learning services",
+        rating: "Medium",
+        mitigation: "Use quarterly implementation updates to adjust delivery and maintain service continuity."
+      },
+      {
+        label: "Limited feedback from affected communities",
+        rating: "Medium",
+        mitigation: "Maintain beneficiary feedback mechanisms and use findings in quarterly reviews."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("learning-without-interruption", "Extracted Syria education proposal fields including donor, budget, duration, expected results, deliverables, and MEL approach."),
+    reports: humanitarianReports("learning-without-interruption")
+  },
+  {
+    id: "nourish-and-thrive",
+    code: "ADPC-P017",
+    title: "Nourish and Thrive",
+    concept: "Address urgent nutrition needs in Ethiopia through assistance delivery, community engagement, capacity strengthening, and monitoring.",
+    sector: "Nutrition",
+    manager: "Tesfaye Bekele",
+    managerSource: "Demo placeholder",
+    donorFit: "WFP nutrition response",
+    funder: "WFP",
+    status: "Concept",
+    countries: ["Ethiopia"],
+    durationMonths: 12,
+    startDate: "2027-01-01",
+    endDate: "2027-12-31",
+    budget: 2450000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure supplies and implement nutrition response activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Beneficiary reach uncertainty",
+        rating: "Medium",
+        mitigation: "Validate direct and indirect reach during baseline and monthly monitoring."
+      },
+      {
+        label: "Implementation plan drift",
+        rating: "Medium",
+        mitigation: "Update detailed implementation plans quarterly and document changes in progress reports."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("nourish-and-thrive", "Extracted Ethiopia nutrition proposal fields including WFP donor, budget, duration, beneficiary range, deliverables, and budget split."),
+    reports: humanitarianReports("nourish-and-thrive")
+  },
+  {
+    id: "protection-first",
+    code: "ADPC-P018",
+    title: "Protection First",
+    concept: "Prioritize protection support in Uganda for vulnerable populations affected by crisis conditions.",
+    sector: "Protection",
+    manager: "Achen Okello",
+    managerSource: "Demo placeholder",
+    donorFit: "UNHCR protection response",
+    funder: "UNHCR",
+    status: "Implementation",
+    countries: ["Uganda"],
+    durationMonths: 12,
+    startDate: "2027-02-01",
+    endDate: "2028-01-31",
+    budget: 1650000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure support and implement protection activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Protection concerns not surfaced quickly",
+        rating: "Medium",
+        mitigation: "Use beneficiary feedback mechanisms and monthly monitoring to identify issues early."
+      },
+      {
+        label: "Community systems remain weak",
+        rating: "Medium",
+        mitigation: "Track community volunteer training and service improvements through project indicators."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("protection-first", "Extracted Uganda protection proposal fields including UNHCR donor, budget, duration, beneficiaries, deliverables, and MEL plan."),
+    reports: humanitarianReports("protection-first")
+  },
+  {
+    id: "rapid-response-logistics-hub",
+    code: "ADPC-P019",
+    title: "Rapid Response Logistics Hub",
+    concept: "Strengthen rapid response logistics capacity in Bangladesh through field operations, supplies, training, and monitoring.",
+    sector: "Logistics",
+    manager: "Farhana Islam",
+    managerSource: "Demo placeholder",
+    donorFit: "CERF rapid response logistics support",
+    funder: "CERF",
+    status: "Pipeline",
+    countries: ["Bangladesh"],
+    durationMonths: 12,
+    startDate: "2027-03-01",
+    endDate: "2028-02-29",
+    budget: 5600000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure supplies and operate logistics hub activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Logistics bottlenecks",
+        rating: "Medium",
+        mitigation: "Use GIS map packages, monthly situation reporting, and quarterly reviews to adjust hub operations."
+      },
+      {
+        label: "Supply visibility gaps",
+        rating: "Medium",
+        mitigation: "Track procurement, field delivery, and service restoration through required deliverables."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("rapid-response-logistics-hub", "Extracted Bangladesh logistics proposal fields including CERF donor, budget, duration, deliverables, and budget split."),
+    reports: humanitarianReports("rapid-response-logistics-hub")
+  },
+  {
+    id: "resilient-communities-initiative",
+    code: "ADPC-P020",
+    title: "Resilient Communities Initiative",
+    concept: "Support DRR-focused community resilience in Nepal through assistance delivery, community systems, accountability, and monitoring.",
+    sector: "DRR",
+    manager: "Sanjaya Karki",
+    managerSource: "Demo placeholder",
+    donorFit: "Green Climate Fund resilience programming",
+    funder: "Green Climate Fund",
+    status: "Inception",
+    countries: ["Nepal"],
+    durationMonths: 12,
+    startDate: "2027-04-01",
+    endDate: "2028-03-31",
+    budget: 6750000,
+    currency: "USD",
+    beneficiaries: "Direct: 25,000-150,000 people; indirect: 40,000-250,000 people",
+    proposalStatus: "Fictional humanitarian project proposal for testing, analysis, and prototyping.",
+    objective: "Reduce humanitarian suffering and improve recovery outcomes by delivering life-saving assistance, strengthening community systems, and improving accountability and monitoring.",
+    components: [
+      "Conduct assessments and startup field operations",
+      "Procure supplies and implement DRR resilience activities",
+      "Train local stakeholders and community volunteers",
+      "Run baseline assessment, monthly monitoring, beneficiary feedback, quarterly reviews, and final evaluation",
+      "Produce inception, situation, progress, GIS map, final narrative, final financial, and lessons learned reports"
+    ],
+    risks: [
+      {
+        label: "Community resilience benefits not sustained",
+        rating: "Medium",
+        mitigation: "Use exit planning, final evaluation, and lessons learned reporting to support handover."
+      },
+      {
+        label: "Accountability and monitoring gaps",
+        rating: "Medium",
+        mitigation: "Maintain monthly monitoring, beneficiary feedback, and quarterly reviews across the 12-month period."
+      }
+    ],
+    sourceDocument: humanitarianPortfolioSource,
+    documents: humanitarianProposalDoc("resilient-communities-initiative", "Extracted Nepal DRR proposal fields including Green Climate Fund donor, budget, duration, beneficiaries, deliverables, and MEL approach."),
+    reports: humanitarianReports("resilient-communities-initiative")
   }
 ];
 

@@ -11,6 +11,10 @@ type FilterState = {
 
 const projectStorageKey = "adpc-project-dashboard.projects";
 const uploadStorageKey = "adpc-project-dashboard.uploads";
+const driveFolder = {
+  name: "ADPC project Google Drive folder",
+  url: "https://drive.google.com/drive/folders/1SON8vZH1eXrZfjWRpsPp-LgmpyubyOM-"
+};
 
 const statuses: ProjectStatus[] = ["Concept", "Pipeline", "Inception", "Implementation", "Closing"];
 
@@ -38,7 +42,10 @@ function loadProjects() {
   if (!saved) return seedProjects;
 
   try {
-    return JSON.parse(saved) as Project[];
+    const savedProjects = JSON.parse(saved) as Project[];
+    const savedIds = new Set(savedProjects.map((project) => project.id));
+    const newSeedProjects = seedProjects.filter((project) => !savedIds.has(project.id));
+    return [...savedProjects, ...newSeedProjects];
   } catch {
     return seedProjects;
   }
@@ -192,6 +199,7 @@ function render() {
         <h1>Project grant dashboard</h1>
       </div>
       <div class="header-actions">
+        <a class="secondary-button button-link" href="${driveFolder.url}" target="_blank" rel="noreferrer">Open Drive folder</a>
         <button class="secondary-button" data-action="reset-data" type="button">Reset demo data</button>
         <button class="primary-button" data-action="open-add-project" type="button">Add project</button>
       </div>
@@ -523,6 +531,15 @@ function renderDocuments(project: Project) {
   const documents = [...project.documents, ...localUploads];
 
   return `
+    <section class="detail-section drive-source-panel">
+      <div>
+        <span class="doc-status">Linked source</span>
+        <h3>${escapeHtml(driveFolder.name)}</h3>
+        <p>Use this shared Drive folder as the external document repository for project files until Google Drive sync is connected.</p>
+      </div>
+      <a class="primary-button button-link" href="${driveFolder.url}" target="_blank" rel="noreferrer">Open folder</a>
+    </section>
+
     <section class="detail-section">
       <form class="upload-zone" data-form="upload-doc">
         <input id="doc-upload" name="document" type="file" />

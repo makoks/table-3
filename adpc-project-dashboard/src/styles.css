@@ -40,6 +40,10 @@ button {
   cursor: pointer;
 }
 
+a {
+  color: inherit;
+}
+
 .app-header {
   display: flex;
   align-items: center;
@@ -78,11 +82,18 @@ button {
 .primary-button,
 .secondary-button,
 .icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 40px;
   border: 1px solid transparent;
   border-radius: 7px;
   padding: 0 14px;
   font-weight: 760;
+}
+
+.button-link {
+  text-decoration: none;
 }
 
 .primary-button {
@@ -669,6 +680,19 @@ textarea:focus {
   font-size: 12px;
 }
 
+.drive-source-panel {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border: 1px solid #b5d5da;
+  border-radius: 8px;
+  background: #eef8f8;
+  padding: 12px;
+}
+
+.drive-source-panel h3 {
+  margin-top: 7px;
+}
+
 .doc-status {
   background: #e8f3f5;
   color: #075e66;
@@ -791,7 +815,8 @@ textarea:focus {
   .filter-grid,
   .fact-grid,
   .edit-form,
-  .form-grid {
+  .form-grid,
+  .drive-source-panel {
     grid-template-columns: 1fr;
   }
 

@@ -5,13 +5,17 @@ Prototype dashboard for managing ADPC-style grant projects from proposal and rep
 ## What is included
 
 - Portfolio dashboard seeded from `adpc_demo_ten_donor_project_proposals.docx.pdf`
+- Additional humanitarian project records seeded from `Humanitarian_Project_Proposal_Portfolio.docx`
 - Reporting template index seeded from `Humanitarian_Donor_Reporting_Templates.docx.pdf`
 - Project search and filters by status, country, and sector
 - Project detail tabs for overview, documents, reporting schedule, and source history
 - Manual project add/update flow stored in browser local storage
 - Local document upload register with an AI extraction placeholder
+- Linked Google Drive source folder: <https://drive.google.com/drive/folders/1SON8vZH1eXrZfjWRpsPp-LgmpyubyOM->
 
-Project manager names and staged start dates are demo placeholders. Proposal titles, countries, durations, budgets, donor fit, beneficiary notes, objectives, components, and risks are based on the provided demo PDFs.
+Project manager names and staged start dates are demo placeholders. Proposal titles, countries/locations, durations, budgets, donor fit, beneficiary notes, objectives, components, deliverables, and risks are based on the provided demo documents where available.
+
+The Google Drive folder is currently a linked external source. It does not sync files automatically until Google Drive API authentication/import is added.
 
 ## Run locally
 
