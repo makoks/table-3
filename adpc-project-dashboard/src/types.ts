@@ -9,6 +9,8 @@ export interface ProjectDocument {
   uploadedAt: string;
   status: DocumentStatus;
   summary: string;
+  storagePath?: string;
+  projectFolder?: string;
 }
 
 export interface ReportRequirement {
@@ -70,4 +72,47 @@ export interface UploadedDocument {
   uploadedAt: string;
   status: DocumentStatus;
   summary: string;
+  storagePath?: string;
+  projectFolder?: string;
+}
+
+export type IntakeMode = "update" | "new";
+
+export type IntakeStatus =
+  | "Waiting for upload"
+  | "Saving file"
+  | "File uploaded"
+  | "Extracting"
+  | "Validating"
+  | "Retrying"
+  | "Updated"
+  | "Rejected";
+
+export interface IntakeJob {
+  id: string;
+  mode: IntakeMode;
+  projectId?: string;
+  projectTitle: string;
+  fileName: string;
+  documentType: string;
+  status: IntakeStatus;
+  retryCount: number;
+  maxRetries: number;
+  missingFields: string[];
+  summary?: string;
+  log: string[];
+  projectFolder?: string;
+  storagePath?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface FinalReportDraft {
+  projectId: string;
+  content: string;
+  prompt: string;
+  version: number;
+  generatedAt: string;
+  updatedAt: string;
+  sourceDocumentCount: number;
 }

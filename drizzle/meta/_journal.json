@@ -1,5 +1,20 @@
 {
   "version": "7",
   "dialect": "sqlite",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1781168951198,
+      "tag": "0000_clammy_ronan",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1781170487270,
+      "tag": "0001_shocking_glorian",
+      "breakpoints": true
+    }
+  ]
 }

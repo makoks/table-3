@@ -460,6 +460,263 @@ textarea:focus {
   background: var(--coral);
 }
 
+.automation-panel {
+  background: linear-gradient(135deg, #ffffff, #f2f8f7);
+}
+
+.automation-flow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.automation-flow article {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  min-height: 82px;
+  border: 1px solid #bfd6d2;
+  border-radius: 7px;
+  background: #fff;
+  padding: 10px;
+}
+
+.automation-flow strong {
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.automation-flow span,
+.automation-stats dt {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.automation-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.automation-stats div {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 9px;
+}
+
+.automation-stats dt,
+.automation-stats dd {
+  margin: 0;
+}
+
+.automation-stats dd {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 820;
+}
+
+.dependency-panel {
+  background: linear-gradient(135deg, #ffffff, #fff9ec);
+}
+
+.dependency-list {
+  display: grid;
+  gap: 8px;
+}
+
+.dependency-list article {
+  display: grid;
+  gap: 4px;
+  border: 1px solid #e5d8bd;
+  border-radius: 7px;
+  background: #fff;
+  padding: 10px;
+}
+
+.dependency-list strong {
+  color: #6c4b13;
+  font-size: 13px;
+}
+
+.dependency-list span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.intake-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.intake-job {
+  display: grid;
+  gap: 8px;
+  border: 1px solid #cddbd3;
+  border-radius: 7px;
+  background: #fff;
+  padding: 11px;
+}
+
+.intake-job-header,
+.intake-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.intake-job-header div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.intake-job-header span,
+.intake-meta,
+.intake-log {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.intake-job-header strong {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #edf1ee;
+}
+
+.progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--teal), var(--green));
+}
+
+.intake-retrying .progress-track i {
+  background: linear-gradient(90deg, var(--gold), var(--coral));
+}
+
+.intake-rejected .progress-track i {
+  background: var(--coral);
+}
+
+.intake-ready-for-review .progress-track i {
+  background: var(--green);
+}
+
+.missing-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.missing-fields span {
+  border-radius: 999px;
+  background: #fff2e4;
+  color: #8a321e;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-weight: 760;
+}
+
+.intake-log {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.35;
+}
+
+.storage-path {
+  display: block;
+  overflow-wrap: anywhere;
+  border-radius: 6px;
+  background: #f4f7f5;
+  color: #43534a;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.upload-summary {
+  margin: 0;
+  border-left: 3px solid var(--teal);
+  color: #2f433b;
+  background: #f2f8f6;
+  padding: 7px 9px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.upload-intake-card {
+  display: grid;
+  gap: 9px;
+  border: 1px solid #b5d5da;
+  border-radius: 8px;
+  background: #eef8f8;
+  padding: 12px;
+}
+
+.upload-intake-card h3,
+.upload-intake-card p {
+  margin: 0;
+}
+
+.upload-intake-card p {
+  color: #44504a;
+  line-height: 1.45;
+}
+
+.modal-form > input[type="file"] {
+  display: none;
+}
+
+.file-picker-card {
+  display: grid;
+  min-height: 96px;
+  place-items: center;
+  gap: 7px;
+  border: 1px dashed #9fb9ae;
+  border-radius: 8px;
+  background: #f5faf7;
+  padding: 16px;
+  text-align: center;
+}
+
+.file-picker-card strong {
+  font-size: 15px;
+}
+
+.file-picker-card span {
+  max-width: 460px;
+  font-weight: 620;
+  line-height: 1.35;
+}
+
+.final-report-panel {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border: 1px solid #c7d8d2;
+  border-radius: 8px;
+  background: #f3f8f6;
+}
+
+.final-report-panel small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .template-row,
 .document-row,
 .report-row,
@@ -680,7 +937,7 @@ textarea:focus {
   font-size: 12px;
 }
 
-.drive-source-panel {
+.upload-source-panel {
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   border: 1px solid #b5d5da;
@@ -689,7 +946,7 @@ textarea:focus {
   padding: 12px;
 }
 
-.drive-source-panel h3 {
+.upload-source-panel h3 {
   margin-top: 7px;
 }
 
@@ -769,6 +1026,72 @@ textarea:focus {
   z-index: 1;
 }
 
+.modal-header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.final-report-modal {
+  width: min(860px, 100%);
+}
+
+.final-report-toolbar,
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.prompt-box,
+.report-editor {
+  display: grid;
+  gap: 7px;
+  padding: 14px 18px 0;
+}
+
+.prompt-box span,
+.report-editor span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 780;
+}
+
+.prompt-box textarea,
+.report-editor textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 10px;
+  font: inherit;
+  line-height: 1.45;
+}
+
+.prompt-box textarea {
+  min-height: 72px;
+}
+
+.report-editor textarea {
+  min-height: 320px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+}
+
+.modal-error {
+  margin: 12px 18px 0;
+  border-radius: 7px;
+  background: #fff2e4;
+  color: #78351f;
+  padding: 9px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 .modal-form {
   padding: 18px;
 }
@@ -795,6 +1118,8 @@ textarea:focus {
 @media (max-width: 820px) {
   .app-header,
   .header-actions,
+  .intake-job-header,
+  .intake-meta,
   .document-row > div,
   .report-row {
     align-items: stretch;
@@ -816,7 +1141,7 @@ textarea:focus {
   .fact-grid,
   .edit-form,
   .form-grid,
-  .drive-source-panel {
+  .upload-source-panel {
     grid-template-columns: 1fr;
   }
 
@@ -827,6 +1152,8 @@ textarea:focus {
   }
 
   .country-grid,
+  .automation-flow,
+  .automation-stats,
   .extraction-steps {
     grid-template-columns: 1fr;
   }
